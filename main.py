@@ -34,6 +34,20 @@ def clear_output_dir(path: str) -> None:
 
 
 def main() -> int:
+    # Self-check against the competition gate before writing anything:
+    # the entry must be UTF-8 text of 1 to 200 characters, not only
+    # whitespace, on a single line. Fail loudly instead of shipping a
+    # line the gate would score 0.
+    if not (1 <= len(LINE) <= 200):
+        print(f"entry line is {len(LINE)} chars, outside the 1-200 gate",
+              file=sys.stderr)
+        return 1
+    if "\n" in LINE or "\r" in LINE:
+        print("entry line must be a single line", file=sys.stderr)
+        return 1
+    if not LINE.strip():
+        print("entry line must not be only whitespace", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     clear_output_dir(out_dir)
     entry_path = os.path.join(out_dir, "entry.txt")
